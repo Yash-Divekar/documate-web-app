@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "DocuMate",
+  "version": "1.0",
+  "description": "A React + Vite Chrome Extension Example",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "documate-ui/dist/index.html",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": ["activeTab", "scripting", "storage"]
+}
